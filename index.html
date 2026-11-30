@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi Mundo en HTML</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080d20;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* BARRA LATERAL */
+
+        aside {
+            position: fixed;
+            width: 230px;
+            height: 100vh;
+            background: #101d38;
+            padding: 30px 20px;
+            border-right: 2px solid #00e5bd;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo h1 {
+            color: #00f5c8;
+            font-size: 35px;
+            letter-spacing: 3px;
+        }
+
+        .logo p {
+            color: #b7c9e8;
+            font-style: italic;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: linear-gradient(
+                90deg, #00cba9, #174d85
+            );
+            transform: translateX(8px);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        main {
+            margin-left: 230px;
+            padding: 40px;
+        }
+
+        /* PORTADA */
+
+        .portada {
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: radial-gradient(
+                circle at right,
+                #44247e,
+                #101a3a 65%,
+                #080d20
+            );
+            border-radius: 25px;
+            padding: 50px;
+            overflow: hidden;
+        }
+
+        .portada h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .degradado {
+            background: linear-gradient(
+                90deg, #00f5c8, #a15bff, #ff53b5
+            );
+            background-clip: text;
+            color: transparent;
+        }
+
+        .portada p {
+            color: #cbd7f0;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .portada button {
+            margin-top: 25px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(
+                90deg, #d13cff, #00e5bd
+            );
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .portada button:hover {
+            transform: scale(1.08);
+        }
+
+        .ilustracion {
+            font-size: 130px;
+            text-align: center;
+            filter: drop-shadow(0 0 25px #a15bff);
+        }
+
+        .ilustracion p {
+            font-size: 20px;
+            text-align: center;
+        }
+
+        /* SECCIONES */
+
+        section {
+            padding: 55px 0;
+        }
+
+        .titulo {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        /* TARJETAS */
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .tarjeta {
+            padding: 30px 20px;
+            text-align: center;
+            background: #14213d;
+            border: 1px solid #3d5480;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 0 25px #00e5bd55;
+        }
+
+        .tarjeta span {
+            font-size: 45px;
+        }
+
+        .tarjeta h3 {
+            margin: 18px 0;
+            color: #00e5bd;
+        }
+
+        .tarjeta p {
+            color: #cbd7f0;
+            line-height: 1.6;
+        }
+
+        /* GALERÍA */
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .imagen {
+            height: 180px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            transition: 0.4s;
+        }
+
+        .imagen:hover {
+            transform: scale(1.06);
+        }
+
+        .uno {
+            background: linear-gradient(135deg, #ff648c, #5135a8);
+        }
+
+        .dos {
+            background: linear-gradient(135deg, #092c65, #00cba9);
+        }
+
+        .tres {
+            background: linear-gradient(135deg, #ff9c50, #9b35c7);
+        }
+
+        .cuatro {
+            background: linear-gradient(135deg, #fa72b5, #6a4ce0);
+        }
+
+        /* FRASE */
+
+        .frase {
+            text-align: center;
+            padding: 45px;
+            background: linear-gradient(
+                120deg, #17264c, #3c1b60
+            );
+            border-radius: 20px;
+            border: 1px solid #a15bff;
+        }
+
+        .frase h2 {
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: #ff70c5;
+            margin-bottom: 15px;
+        }
+
+        .frase p {
+            font-size: 20px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #101d38;
+            color: #aebfdf;
+            border-top: 1px solid #00e5bd;
+        }
+
+        footer strong {
+            color: #00e5bd;
+        }
+
+        /* ADAPTACIÓN A MÓVILES */
+
+        @media (max-width: 950px) {
+
+            aside {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .tarjetas,
+            .galeria {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .portada {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .tarjetas,
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            .portada h2 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MENÚ LATERAL -->
+
+    <aside>
+
+        <div class="logo">
+            <h1>&lt;/&gt;</h1>
+            <h2>HTML</h2>
+            <p>Crea · Diseña · Sorprende</p>
+        </div>
+
+        <nav>
+            <a href="#inicio">🏠 Inicio</a>
+            <a href="#caracteristicas">⭐ Características</a>
+            <a href="#galeria">🎨 Galería</a>
+            <a href="#logros">🏆 Logros</a>
+            <a href="#contacto">✉ Contacto</a>
+        </nav>
+
+    </aside>
+
+    <!-- CONTENIDO -->
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section class="portada" id="inicio">
+
+            <div>
+                <h2>
+                    ¡Bienvenido a mi
+                    <span class="degradado">
+                        Mundo en HTML!
+                    </span>
+                </h2>
+
+                <p>
+                    Descubre todo lo que puedes hacer con HTML:
+                    desde una página sencilla hasta un sitio web
+                    increíble y creativo.
+                </p>
+
+                <button onclick="location.href='#caracteristicas'">
+                    🚀 Explora más
+                </button>
+            </div>
+
+            <div class="ilustracion">
+                🐱
+                <p>💻 &lt;/&gt;</p>
+            </div>
+
+        </section>
+
+        <!-- CARACTERÍSTICAS -->
+
+        <section id="caracteristicas">
+
+            <h2 class="titulo">
+                ⭐ ¿Qué puedes hacer?
+            </h2>
+
+            <div class="tarjetas">
+
+                <div class="tarjeta">
+                    <span>🎨</span>
+                    <h3>Diseño creativo</h3>
+                    <p>
+                        Utiliza colores, imágenes y
+                        estilos únicos.
+                    </p>
+                </div>
+
+                <div class="tarjeta">
+                    <span>⚡</span>
+                    <h3>Interactividad</h3>
+                    <p>
+                        Agrega botones, enlaces y
+                        efectos visuales.
+                    </p>
+                </div>
+
+                <div class="tarjeta">
+                    <span>🖼️</span>
+                    <h3>Multimedia</h3>
+                    <p>
+                        Incorpora imágenes, videos
+                        y contenido audiovisual.
+                    </p>
+                </div>
+
+                <div class="tarjeta">
+                    <span>🌐</span>
+                    <h3>Sitios web</h3>
+                    <p>
+                        Construye páginas para
+                        compartir tus ideas.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GALERÍA -->
+
+        <section id="galeria">
+
+            <h2 class="titulo">
+                📸 Galería de ejemplos
+            </h2>
+
+            <div class="galeria">
+
+                <div class="imagen uno">🏔️</div>
+
+                <div class="imagen dos">🌌</div>
+
+                <div class="imagen tres">🌆</div>
+
+                <div class="imagen cuatro">🌸</div>
+
+            </div>
+
+        </section>
+
+        <!-- LOGROS -->
+
+        <section id="logros">
+
+            <div class="frase">
+
+                <h2>❝ La imaginación no tiene límites ❞</h2>
+
+                <p>
+                    HTML es solo el comienzo...
+                    ¡Deja volar tu creatividad!
+                </p>
+
+                <br>
+
+                <strong>— Tu próximo proyecto web</strong>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACTO -->
+
+        <section id="contacto">
+
+            <h2 class="titulo">
+                💌 Sigue creando
+            </h2>
+
+            <div class="frase">
+                <p>
+                    Cada gran página web comienza
+                    con una pequeña idea.
+                </p>
+
+                <br>
+
+                <h2 class="degradado">
+                    ¡Atrévete a crear algo extraordinario!
+                </h2>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            ❤️ Hecho con creatividad y
+            <strong>HTML</strong>
+            | Disfruta creando 🚀
+        </p>
+    </footer>
+
+</body>
+</html>
